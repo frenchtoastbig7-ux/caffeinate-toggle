@@ -153,6 +153,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+// `CaffeinateToggle --login-item on|off|status` manages launch at login from a
+// shell, then exits without showing the menu bar item.
+if let i = CommandLine.arguments.firstIndex(of: "--login-item") {
+    let action = CommandLine.arguments.dropFirst(i + 1).first ?? "status"
+    do {
+        switch action {
+        case "on": try SMAppService.mainApp.register()
+        case "off": try SMAppService.mainApp.unregister()
+        default: break
+        }
+    } catch {
+        FileHandle.standardError.write("login item: \(error.localizedDescription)\n".data(using: .utf8)!)
+    }
+    let names: [SMAppService.Status: String] = [
+        .enabled: "enabled", .notRegistered: "not registered",
+        .requiresApproval: "requires approval in System Settings", .notFound: "not found",
+    ]
+    print("launch at login: \(names[SMAppService.mainApp.status] ?? "unknown")")
+    exit(SMAppService.mainApp.status == .enabled || action != "on" ? 0 : 1)
+}
+
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate

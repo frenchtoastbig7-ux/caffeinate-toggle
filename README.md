@@ -19,6 +19,12 @@ Requires macOS 13 or later and the Xcode command line tools.
 
 This produces `build/Caffeinate Toggle.app`, ad-hoc signed. Open it to run.
 
+Launch at login can also be managed from a shell:
+
+```bash
+"/Applications/Caffeinate Toggle.app/Contents/MacOS/CaffeinateToggle" --login-item on|off|status
+```
+
 ## Licence
 
 MIT. Copyright (c) 2026 Sovereign Edge Inc.
